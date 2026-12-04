@@ -1,3 +1,5 @@
+Requires setup 1B (1D if using the board) (setup v2)
+
 # simple_sine_led
 
 ## Objective
@@ -48,11 +50,10 @@ STM32F4 Discovery platform — see the **Limitation** note at the bottom.
 
 ## Building and flashing on real hardware
 
-Toolchain setup (ARM GCC cross toolchain, OpenOCD, Ninja, CMake) is identical to
-`../first_embedded` — see its **Prerequisites** section for the Ubuntu `apt` line
-and the macOS/Homebrew equivalents (`brew install --cask gcc-arm-embedded` +
-`brew install open-ocd ninja cmake`; note `arm-none-eabi-gdb`, not
-`gdb-multiarch`, on macOS).
+Setup part 1B (ARM toolchain and Renode) installs what the build needs.
+Flashing and debugging on the board also need setup part 1D (STM32F4
+Discovery board). On macOS, use `arm-none-eabi-gdb` where this README says
+`gdb-multiarch`.
 
 ```bash
 cmake --preset stm32
@@ -67,9 +68,8 @@ automatically at the end of every build.
 
 ## Running under Renode
 
-This assumes you've already gone through `../first_renode`'s README for the
-Renode + Robot Framework install (portable Renode at `~/renode_portable`,
-`renode-venv` with Robot Framework installed).
+This assumes setup part 1B (ARM toolchain and Renode): portable Renode at
+`~/renode_portable` and a `renode-venv` with Robot Framework installed.
 
 Unlike `first_embedded`'s blink demo, this firmware has **no UART**, so there's
 no text console to watch — brightness must be observed via the LED's simulated
