@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(sine_led C ASM)
+project(sine_led CXX C ASM)
 
 # ── Compiler flags ─────────────────────────────────────────────────────────
 # CPU flags are also set by the toolchain file; repeating here ensures they
@@ -9,6 +9,11 @@ set(CPU_FLAGS "-mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard")
 set(CMAKE_C_FLAGS
     "${CPU_FLAGS} -Os -g -ffunction-sections -fdata-sections -Wall -Wextra -ffreestanding"
     CACHE STRING "" FORCE)
+# main.cpp: C++17 without exceptions or RTTI, as in first_et_project, so the
+# code is as small as the C version.
+set(CMAKE_CXX_FLAGS
+    "${CPU_FLAGS} -Os -g -ffunction-sections -fdata-sections -Wall -Wextra -std=c++17 -fno-exceptions -fno-rtti"
+    CACHE STRING "" FORCE)
 set(CMAKE_ASM_FLAGS
     "${CPU_FLAGS}"
     CACHE STRING "" FORCE)
@@ -17,7 +22,7 @@ set(CMAKE_ASM_FLAGS
 add_executable(firmware.elf
     startup_stm32f407.s
     syscalls.c
-    main.c
+    main.cpp
 )
 
 # Header search path: project root (for stm32f407.h)
@@ -34,7 +39,7 @@ target_link_options(firmware.elf PRIVATE
 
 # Libraries must be linked via target_link_libraries (not embedded as -l flags
 # in target_link_options) so CMake places them after the object files on the
-# link line — main.c calls sinf(), which otherwise goes unresolved because the
+# link line — main.cpp calls sinf(), which otherwise goes unresolved because the
 # linker only pulls symbols from a library while scanning left-to-right.
 target_link_libraries(firmware.elf PRIVATE c m gcc)
 

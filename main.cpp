@@ -1,4 +1,4 @@
-/* main.c — sine-wave PWM LED brightness demo
+/* main.cpp — sine-wave PWM LED brightness demo
  *
  * An integer loop variable x sweeps 0..359 (degrees) forever. Each step,
  * y = sin(x) is mapped from [-1,1] to a [0,1] duty cycle and written to
@@ -18,7 +18,10 @@
 
 static volatile uint32_t g_ticks = 0;
 
-void SysTick_Handler(void) {
+/* extern "C": this file is C++, and C++ mangles function names. The startup
+ * code's vector table refers to the plain C name SysTick_Handler, so without
+ * extern "C" this function would not replace the default handler. */
+extern "C" void SysTick_Handler(void) {
     g_ticks++;
 }
 

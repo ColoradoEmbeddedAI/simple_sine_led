@@ -15,7 +15,7 @@ written to `TIM4` channel 1's compare register each step, producing a smooth
 converted to radians before calling `sinf()`) rather than literally `0..6`
 (`round(2*pi)`) — the literal interpretation would only produce 7 visibly
 chunky brightness steps. At 10ms per step, one full sine cycle takes 3.6
-seconds. Both the step count and step interval are `#define`s in `main.c` if
+seconds. Both the step count and step interval are `#define`s in `main.cpp` if
 you want to retune the fade speed/smoothness.
 
 PD12/TIM4_CH1 (AF2) was chosen because it's the only onboard LED modeled as a
@@ -23,6 +23,9 @@ named `UserLED` peripheral (`sysbus.gpioPortD.UserLED`) in Renode's stock
 STM32F4 Discovery platform — see the **Limitation** note at the bottom.
 
 ## Files copied from `../first_embedded`
+
+`main.cpp` is C++ in a C style, like `first_embedded`'s: `SysTick_Handler`
+is declared `extern "C"` so the startup code's vector table finds it.
 
 - `startup_stm32f407.s`, `stm32f407.ld`, `syscalls.c` — used unmodified.
 - `stm32f407.h` — used as the starting point, then **extended** here with a
@@ -34,7 +37,7 @@ STM32F4 Discovery platform — see the **Limitation** note at the bottom.
   layout, linker flags, `flash`/`debug`/`disasm` custom targets) — copied and
   adapted. One notable change: this project links `-lm` via
   `target_link_libraries` (not embedded in `target_link_options`) because
-  `main.c` calls `sinf()` — see the comment in `CMakeLists.txt` for why
+  `main.cpp` calls `sinf()` — see the comment in `CMakeLists.txt` for why
   ordering matters there.
 
 ## Files copied from `../first_renode`
