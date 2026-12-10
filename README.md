@@ -1,4 +1,4 @@
-Requires setup 1B (1D if using the board) (setup v2)
+Requires setup [1B](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1B-arm-toolchain-and-renode.md) ([1D](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1D-stm32f4-discovery-board.md) if using the board) ([setup v2](https://github.com/ColoradoEmbeddedAI/setup))
 
 # simple_sine_led
 
@@ -53,9 +53,9 @@ is declared `extern "C"` so the startup code's vector table finds it.
 
 ## Building and flashing on real hardware
 
-Setup part 1B (ARM toolchain and Renode) installs what the build needs.
-Flashing and debugging on the board also need setup part 1D (STM32F4
-Discovery board). On macOS, use `arm-none-eabi-gdb` where this README says
+Setup part [1B (ARM toolchain and Renode)](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1B-arm-toolchain-and-renode.md) installs what the build needs.
+Flashing and debugging on the board also need setup part [1D (STM32F4
+Discovery board)](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1D-stm32f4-discovery-board.md). On macOS, use `arm-none-eabi-gdb` where this README says
 `gdb-multiarch`.
 
 ```bash
